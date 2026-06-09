@@ -53,6 +53,11 @@
             android:title="@string/autofill_ask_to_save_data_title"
             android:summary="@string/autofill_ask_to_save_data_summary"
             android:defaultValue="@bool/autofill_ask_to_save_data_default"/>
+        <SwitchPreferenceCompat
+            android:key="@string/autofill_registration_auto_search_key"
+            android:title="@string/autofill_registration_auto_search_title"
+            android:summary="@string/autofill_registration_auto_search_summary"
+            android:defaultValue="@bool/autofill_registration_auto_search_default"/>
     </PreferenceCategory>
     <PreferenceCategory
         android:title="@string/filter">

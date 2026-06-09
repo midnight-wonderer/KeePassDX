@@ -776,6 +776,12 @@ object PreferencesUtil {
             context.resources.getBoolean(R.bool.autofill_ask_to_save_data_default))
     }
 
+    fun isAutofillRegistrationAutoSearchEnable(context: Context): Boolean {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        return prefs.getBoolean(context.getString(R.string.autofill_registration_auto_search_key),
+            context.resources.getBoolean(R.bool.autofill_registration_auto_search_default))
+    }
+
     /**
      * Retrieve the default Blocklist for application ID, including the current app
      */
@@ -921,6 +927,7 @@ object PreferencesUtil {
                 context.getString(R.string.autofill_share_magikeyboard_key) -> editor.putBoolean(name, value.toBoolean())
                 context.getString(R.string.autofill_save_search_info_key) -> editor.putBoolean(name, value.toBoolean())
                 context.getString(R.string.autofill_ask_to_save_data_key) -> editor.putBoolean(name, value.toBoolean())
+                context.getString(R.string.autofill_registration_auto_search_key) -> editor.putBoolean(name, value.toBoolean())
                 context.getString(R.string.autofill_application_id_blocklist_key) -> editor.putStringSet(name, getStringSetFromProperties(value))
                 context.getString(R.string.autofill_web_domain_blocklist_key) -> editor.putStringSet(name, getStringSetFromProperties(value))
 

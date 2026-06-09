@@ -597,6 +597,8 @@
     <string name="autofill_save_search_info_summary">Try to save search information when making a manual entry selection for easier future uses</string>
     <string name="autofill_ask_to_save_data_title">Ask to save data</string>
     <string name="autofill_ask_to_save_data_summary">Ask for saving data when filling of a form is completed</string>
+    <string name="autofill_registration_auto_search_title">Auto-search matching entries</string>
+    <string name="autofill_registration_auto_search_summary">Automatically search for matching entries in save/update mode</string>
     <string name="autofill_application_id_blocklist_title">Application blocklist</string>
     <string name="autofill_application_id_blocklist_summary">Blocklist that prevents auto filling of apps</string>
     <string name="autofill_web_domain_blocklist_title">Web domain blocklist</string>

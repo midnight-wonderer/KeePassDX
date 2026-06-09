@@ -72,6 +72,7 @@ import com.kunzisoft.keepass.credentialprovider.EntrySelectionHelper.addSearchIn
 import com.kunzisoft.keepass.credentialprovider.EntrySelectionHelper.buildSpecialModeResponseAndSetResult
 import com.kunzisoft.keepass.credentialprovider.EntrySelectionHelper.removeInfo
 import com.kunzisoft.keepass.credentialprovider.EntrySelectionHelper.removeModes
+import com.kunzisoft.keepass.credentialprovider.EntrySelectionHelper.retrieveRegisterInfo
 import com.kunzisoft.keepass.credentialprovider.EntrySelectionHelper.retrieveSearchInfo
 import com.kunzisoft.keepass.credentialprovider.SpecialMode
 import com.kunzisoft.keepass.credentialprovider.TypeMode
@@ -813,7 +814,9 @@ class GroupActivity : DatabaseLockActivity(),
                 intent.removeExtra(GROUP_STATE_KEY)
             }
             // To get the form filling search as temp search
-            val searchInfo: SearchInfo? = intent.retrieveSearchInfo()
+            val registerInfo: RegisterInfo? = intent.retrieveRegisterInfo()
+            val searchInfo: SearchInfo? = registerInfo?.searchInfo
+                ?: intent.retrieveSearchInfo()
             val autoSearch = intent.getBooleanExtra(AUTO_SEARCH_KEY, false)
             // Get search query
             if (searchInfo != null && autoSearch) {
@@ -1695,7 +1698,8 @@ class GroupActivity : DatabaseLockActivity(),
         ) {
             if (database.loaded && !database.isReadOnly) {
                 checkTimeAndBuildIntent(context, null) { intent ->
-                    intent.putExtra(AUTO_SEARCH_KEY, false)
+                    val autoSearch = PreferencesUtil.isAutofillRegistrationAutoSearchEnable(context)
+                    intent.putExtra(AUTO_SEARCH_KEY, autoSearch)
                     EntrySelectionHelper.startActivityForRegistrationModeResult(
                         context,
                         activityResultLauncher,
